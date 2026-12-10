@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#080D17" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Pixelógico Studio</title>
+  <link rel="manifest" href="./manifest.webmanifest?v=2" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png?v=2" />
+  <link rel="apple-touch-icon" href="./icons/icon-512.png?v=2" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700;800&family=Silkscreen:wght@400;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css?v=5" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- BARRA SUPERIOR -->
+    <header class="topbar">
+      <div class="brand-lockup">
+        <img class="brand-logo-img" src="./icons/icon-192.png?v=2" alt="Pixelógico" />
+        <div>
+          <div class="brand-title">PIXELÓGICO</div>
+          <div class="brand-sub">ANDROID STUDIO</div>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button id="statusPill" class="status-pill disconnected" type="button" title="Configurar conexión">
+          <span class="dot"></span>
+          <span id="statusText">Conectar</span>
+        </button>
+        <button id="refreshBtn" class="icon-btn" type="button" aria-label="Actualizar">↻</button>
+        <button id="settingsBtn" class="icon-btn" type="button" aria-label="Configuración">⚙</button>
+      </div>
+    </header>
+
+    <!-- BANNER DE INSTALACIÓN ANDROID PWA (aparece solo cuando Chrome ofrece instalar) -->
+    <div id="installBanner" class="install-banner hidden">
+      <div>
+        <strong>Instalar Pixelógico Studio</strong>
+        <div class="muted-xs">Agrégalo como app en tu pantalla de inicio de Android</div>
+      </div>
+      <button id="installBtn" class="btn btn-accent btn-sm" type="button">Instalar</button>
+    </div>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="main-content">
+      <!-- VISTA 1: CREAR IDEA -->
+      <section id="view-create" class="view active">
+        <div class="panel hero-panel">
+          <div class="eyebrow">⚡ NUEVA FICHA 4:5 (1080×1350)</div>
+          <h1 class="section-title">¿Qué máquina desarmamos hoy?</h1>
+          <p class="section-desc">
+            Escribe tu idea y el sistema generará la imagen HUD + descripción para que la revises antes de publicarla.
+          </p>
+
+          <label class="field-label" for="topicInput">TU IDEA O TEMA</label>
+          <textarea
+            id="topicInput"
+            class="textarea"
+            rows="3"
+            placeholder="Ej: ¿Cómo funciona un reloj mecánico suizo sin pilas? (déjalo vacío si quieres que la IA elija)"
+          ></textarea>
+
+          <div class="chips-row" id="ideaChips">
+            <button type="button" class="chip" data-topic="Reloj mecánico suizo: 28,800 alternancias por hora sin pilas">Reloj mecánico</button>
+            <button type="button" class="chip" data-topic="Caja negra de avión: cómo sobrevive a impactos de 3,400 G y fuego">Caja negra</button>
+            <button type="button" class="chip" data-topic="Frenos de carbono de Fórmula 1 a 1,000 °C en 2 segundos">Frenos F1</button>
+            <button type="button" class="chip" data-topic="Cierre zipper: la ingeniería micro-mecánica de sus dientes">Cierre zipper</button>
+            <button type="button" class="chip" data-topic="Diferencial de auto: cómo giran las ruedas a distinta velocidad">Diferencial</button>
+          </div>
+
+          <label class="field-label" style="margin-top: 16px;">PILAR VISUAL Y COLOR HUD</label>
+          <div class="pillar-grid" id="pillarGrid">
+            <button type="button" class="pillar-btn active" data-pillar="">
+              <span class="p-dot" style="background: linear-gradient(135deg,#FFB800,#00E5FF);"></span>
+              <span>Automático</span>
+            </button>
+            <button type="button" class="pillar-btn" data-pillar="velocidad-extrema">
+              <span class="p-dot" style="background:#FFB800;"></span>
+              <span>Velocidad</span>
+            </button>
+            <button type="button" class="pillar-btn" data-pillar="micro-mecanica">
+              <span class="p-dot" style="background:#00E5FF;"></span>
+              <span>Micro-Mecánica</span>
+            </button>
+            <button type="button" class="pillar-btn" data-pillar="calor-y-presion">
+              <span class="p-dot" style="background:#FF5E1A;"></span>
+              <span>Física Extrema</span>
+            </button>
+            <button type="button" class="pillar-btn" data-pillar="cotidiano-oculto">
+              <span class="p-dot" style="background:#00F5A0;"></span>
+              <span>Cotidiano 3D</span>
+            </button>
+            <button type="button" class="pillar-btn" data-pillar="transporte-y-maquinas">
+              <span class="p-dot" style="background:#C084FC;"></span>
+              <span>Máquinas</span>
+            </button>
+          </div>
+
+          <div class="cta-stack">
+            <button id="generateBtn" class="btn btn-accent btn-lg" type="button">
+              ⚡ Generar vista previa
+            </button>
+            <button id="smartGenerateBtn" class="btn btn-cyan" type="button">
+              🧠 Generar similar a lo más visto (IA inteligente)
+            </button>
+            <button id="surpriseBtn" class="btn btn-ghost" type="button">
+              🎲 Sorpréndeme con una idea nueva de IA
+            </button>
+          </div>
+        </div>
+
+        <!-- PROGRESO EN VIVO DEL WORKFLOW -->
+        <div id="jobProgressCard" class="panel progress-panel hidden">
+          <div class="progress-head">
+            <div class="spinner"></div>
+            <div>
+              <div id="jobProgressTitle" class="progress-title">Generando ficha en GitHub Actions...</div>
+              <div id="jobProgressSub" class="muted-xs">Conectando con la nube (~35-55 seg)</div>
+            </div>
+            <div id="jobElapsed" class="mono-badge">0s</div>
+          </div>
+          <div class="progress-bar-track">
+            <div id="jobProgressBar" class="progress-bar-fill"></div>
+          </div>
+          <div id="jobStepLog" class="progress-log">Iniciando orden...</div>
+        </div>
+      </section>
+
+      <!-- VISTA 2: PREVISUALIZAR Y APROBAR -->
+      <section id="view-drafts" class="view">
+        <div id="draftsEmpty" class="panel empty-panel">
+          <div class="empty-icon">👁️</div>
+          <h2>Sin borradores pendientes</h2>
+          <p class="section-desc">
+            Crea una ficha desde la pestaña <strong>Crear</strong> y aquí podrás ver la imagen final, editar el texto y autorizar su publicación.
+          </p>
+          <button id="goCreateBtn" class="btn btn-accent" type="button">⚡ Crear mi primera ficha</button>
+        </div>
+
+        <div id="draftWorkspace" class="hidden">
+          <!-- Selector si hay varios borradores -->
+          <div id="draftSelectorRow" class="draft-selector hidden"></div>
+
+          <!-- Previsualización realista tipo Facebook -->
+          <div class="fb-preview-card">
+            <div class="fb-header">
+              <img class="fb-avatar-img" src="./icons/icon-192.png?v=2" alt="Pixelógico" />
+              <div class="fb-meta">
+                <div class="fb-name">Pixelógico</div>
+                <div class="fb-sub">Vista previa · Pendiente de autorización · 🌍</div>
+              </div>
+              <span id="draftPillarBadge" class="mini-pill">FICHA</span>
+            </div>
+
+            <div class="fb-caption-wrap">
+              <div class="caption-toolbar">
+                <label for="draftCaptionInput" class="field-label" style="margin:0;">DESCRIPCIÓN (EDITABLE ANTES DE PUBLICAR)</label>
+                <button id="resetCaptionBtn" type="button" class="link-btn">Restaurar</button>
+              </div>
+              <textarea id="draftCaptionInput" class="caption-editor" rows="7"></textarea>
+              <div class="caption-meta">
+                <span id="captionCharCount">0 caracteres</span>
+                <span id="draftCreatedLabel">Recién generada</span>
+              </div>
+            </div>
+
+            <div class="fb-image-wrap" id="previewImageWrap">
+              <img id="draftPreviewImg" alt="Previsualización de ficha Pixelógico" />
+              <div class="zoom-hint">🔍 Toca para ampliar</div>
+            </div>
+          </div>
+
+          <!-- Panel de programación (desplegable) -->
+          <div id="scheduleBox" class="panel schedule-box hidden">
+            <div class="eyebrow">📅 PROGRAMAR EN META BUSINESS SUITE</div>
+            <p class="muted-xs" style="margin-bottom:10px;">
+              Elige fecha y hora local (entre 15 minutos y 30 días hacia adelante). Facebook la publicará al segundo exacto.
+            </p>
+            <input id="scheduleDateTime" type="datetime-local" class="input" />
+            <div class="btn-row" style="margin-top:12px;">
+              <button id="confirmScheduleBtn" class="btn btn-cyan" type="button">Confirmar programación</button>
+              <button id="cancelScheduleBtn" class="btn btn-ghost" type="button">Cancelar</button>
+            </div>
+          </div>
+
+          <!-- Panel de ajuste / regeneración guiada (desplegable) -->
+          <div id="refineBox" class="panel refine-box hidden">
+            <div class="eyebrow">✨ AJUSTAR O REGENERAR BORRADOR</div>
+            <p class="muted-xs" style="margin-bottom:10px;">
+              Elige si quieres conservar exactamente la misma imagen 3D o editar/regenerar, y describe qué cambiar:
+            </p>
+
+            <div class="refine-modes" id="refineModes">
+              <button type="button" class="refine-mode-btn active" data-mode="pointers">
+                <span class="rm-title">🎯 Solo flechas / textos</span>
+                <span class="rm-sub">Conserva exactamente esta misma imagen 3D y reubica a dónde apunta cada pieza</span>
+              </button>
+              <button type="button" class="refine-mode-btn" data-mode="edit-image">
+                <span class="rm-title">🎨 Editar imagen 3D</span>
+                <span class="rm-sub">Mantiene el diseño base y modifica solo la zona que indiques</span>
+              </button>
+              <button type="button" class="refine-mode-btn" data-mode="full">
+                <span class="rm-title">🔄 Regenerar desde cero</span>
+                <span class="rm-sub">Crea una imagen 3D totalmente nueva con tu indicación</span>
+              </button>
+            </div>
+
+            <label class="field-label" for="refineFeedbackInput" style="margin-top:12px;">¿QUÉ QUIERES CORREGIR O CAMBIAR?</label>
+            <textarea
+              id="refineFeedbackInput"
+              class="textarea"
+              rows="3"
+              placeholder="Ej: La pastilla de carbono debe apuntar dentro de la pinza donde aprieta el disco, no al ducto superior."
+            ></textarea>
+
+            <div id="refineQuickChips" class="chips-row"></div>
+
+            <div class="btn-row" style="margin-top:12px;">
+              <button id="confirmRefineBtn" class="btn btn-accent" type="button">✨ Aplicar cambio</button>
+              <button id="cancelRefineBtn" class="btn btn-ghost" type="button">Cancelar</button>
+            </div>
+          </div>
+
+          <!-- Botones de autorización -->
+          <div class="approval-dock">
+            <button id="approvePublishBtn" class="btn btn-success btn-lg" type="button">
+              ✅ Aprobar y publicar ahora
+            </button>
+            <div class="btn-row">
+              <button id="openScheduleBtn" class="btn btn-cyan" type="button">📅 Programar</button>
+              <button id="regenerateBtn" class="btn btn-ghost" type="button">✨ Ajustar</button>
+              <button id="discardBtn" class="btn btn-danger" type="button">🗑️ Descartar</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VISTA 3: HISTORIAL Y ANALÍTICAS -->
+      <section id="view-history" class="view">
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-label">PUBLICADAS</div>
+            <div id="statTotal" class="stat-value">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">SEGUIDORES</div>
+            <div id="statFollowers" class="stat-value">0</div>
+          </div>
+          <a class="stat-card stat-link" href="https://www.facebook.com/pixelogico" target="_blank" rel="noopener">
+            <div class="stat-label">SIGUIENTE <span id="statNext">#001</span></div>
+            <div class="stat-value-sm">Facebook ↗</div>
+          </a>
+        </div>
+
+        <!-- PANEL DE ANALÍTICAS DE RENDIMIENTO -->
+        <div class="panel analytics-panel">
+          <div class="analytics-head">
+            <div>
+              <div class="eyebrow" style="margin-bottom:2px;">📊 RENDIMIENTO EN FACEBOOK</div>
+              <div id="analyticsSyncedAt" class="muted-xs">Sin sincronizar aún</div>
+            </div>
+            <button id="syncAnalyticsBtn" class="btn btn-cyan btn-sm" type="button">🔄 Sincronizar</button>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi-box">
+              <div class="kpi-icon">👁️</div>
+              <div id="kpiViews" class="kpi-val">0</div>
+              <div class="kpi-lbl">Vistas</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-icon">🔁</div>
+              <div id="kpiShares" class="kpi-val">0</div>
+              <div class="kpi-lbl">Compartidos</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-icon">❤️</div>
+              <div id="kpiReactions" class="kpi-val">0</div>
+              <div class="kpi-lbl">Reacciones</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-icon">💬</div>
+              <div id="kpiComments" class="kpi-val">0</div>
+              <div class="kpi-lbl">Coments</div>
+            </div>
+          </div>
+
+          <div id="insightsScopeHint" class="scope-hint hidden">
+            ℹ️ Reacciones, comentarios y compartidos ya están activos. Para sumar también <strong>Vistas y Clics</strong>, agrega el permiso <code>read_insights</code> a tu token de Meta.
+          </div>
+        </div>
+
+        <!-- INTELIGENCIA DE AUDIENCIA POR PILAR -->
+        <div class="panel intelligence-panel">
+          <div class="eyebrow">🧠 QUÉ LE GUSTA MÁS A TU PÚBLICO</div>
+          <p id="strategySummary" class="section-desc" style="margin-bottom:10px;">
+            Sincroniza tus métricas para detectar qué temas generan más vistas y compartidos.
+          </p>
+          <div id="pillarRankingList" class="pillar-bars"></div>
+          <button id="smartFromHistoryBtn" class="btn btn-accent" style="width:100%;margin-top:12px;" type="button">
+            🧠 Generar ficha similar a lo más visto
+          </button>
+        </div>
+
+        <!-- FILTROS DE ORDEN -->
+        <div class="sort-row" id="historySortRow">
+          <button type="button" class="sort-pill active" data-sort="recent">🕒 Recientes</button>
+          <button type="button" class="sort-pill" data-sort="top">🔥 Más vistas / Top</button>
+          <button type="button" class="sort-pill" data-sort="shares">🔁 Compartidas</button>
+          <button type="button" class="sort-pill" data-sort="reactions">❤️ Reacciones</button>
+        </div>
+
+        <div id="historyList" class="history-list">
+          <div class="panel empty-panel">
+            <p class="section-desc">Conecta tu cuenta para ver el historial de publicaciones.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- NAVEGACIÓN INFERIOR ESTILO ANDROID -->
+    <nav class="bottom-nav">
+      <button class="nav-item active" data-tab="create" type="button">
+        <span class="nav-icon">⚡</span>
+        <span class="nav-label">Crear</span>
+      </button>
+      <button class="nav-item" data-tab="drafts" type="button">
+        <span class="nav-icon">
+          👁️
+          <span id="draftsBadge" class="nav-badge hidden">0</span>
+        </span>
+        <span class="nav-label">Aprobar</span>
+      </button>
+      <button class="nav-item" data-tab="history" type="button">
+        <span class="nav-icon">📜</span>
+        <span class="nav-label">Historial</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- MODAL DE CONFIGURACIÓN / CONEXIÓN -->
+  <div id="settingsModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <div class="eyebrow">🔐 CONEXIÓN PRIVADA</div>
+          <h2>Conectar con tu GitHub</h2>
+        </div>
+        <button id="closeSettingsBtn" class="icon-btn" type="button" aria-label="Cerrar">✕</button>
+      </div>
+      <p class="section-desc">
+        Tu token se guarda <strong>únicamente en este teléfono</strong> (`localStorage`). Las claves de Gemini y Facebook siguen protegidas dentro de GitHub Secrets.
+      </p>
+
+      <label class="field-label" for="cfgOwner">USUARIO DE GITHUB</label>
+      <input id="cfgOwner" class="input" type="text" placeholder="angeliraac0604" />
+
+      <label class="field-label" for="cfgRepo">REPOSITORIO PRIVADO</label>
+      <input id="cfgRepo" class="input" type="text" placeholder="pixelogico-autopost" />
+
+      <label class="field-label" for="cfgToken">TOKEN DE GITHUB (PAT con permiso repo + workflow)</label>
+      <input id="cfgToken" class="input" type="password" placeholder="ghp_... o github_pat_..." autocomplete="off" />
+
+      <div id="settingsFeedback" class="feedback-msg hidden"></div>
+
+      <div class="cta-stack" style="margin-top:16px;">
+        <button id="saveSettingsBtn" class="btn btn-accent" type="button">Guardar y probar conexión</button>
+        <button id="clearSettingsBtn" class="btn btn-danger-ghost" type="button">Borrar token de este dispositivo</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- LIGHTBOX DE ZOOM DE IMAGEN -->
+  <div id="lightbox" class="lightbox hidden">
+    <button id="closeLightboxBtn" class="lightbox-close" type="button">✕ Cerrar</button>
+    <img id="lightboxImg" alt="Ficha ampliada" />
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="./app.js?v=5"></script>
+</body>
+</html>
